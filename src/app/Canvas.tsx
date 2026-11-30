@@ -156,6 +156,8 @@ export function Canvas() {
         colorMode="dark"
         fitView
         fitViewOptions={FIT_OPTIONS}
+        // React Flow's default minimum of 0.5 is too close for a whole architecture on a phone.
+        minZoom={0.2}
         proOptions={{ hideAttribution: true }}
       >
         <Background />

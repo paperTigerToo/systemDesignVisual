@@ -1568,3 +1568,161 @@ body {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+/* ---------------------------------------------------------------------------
+ * Smaller screens.
+ * Tablets keep the three columns, just narrower. Phones get one column that
+ * scrolls: toolbar, then the canvas at full width, then the palette, the
+ * settings and the charts underneath, so nothing has to squeeze side by side.
+ * ------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .workspace {
+    grid-template-columns: 170px 1fr 240px;
+  }
+
+  .metrics__charts {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  /* The canvas is too narrow for the hint and the marker to share the top edge. */
+  .first-visit {
+    width: min(290px, calc(100% - 24px));
+  }
+
+  /* Down in the corner instead, clear of the zoom controls at the bottom left. */
+  .model-marker {
+    top: auto;
+    bottom: 12px;
+    left: 56px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 760px) {
+  html,
+  body,
+  #root {
+    height: auto;
+  }
+
+  .app {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .toolbar {
+    gap: 8px 10px;
+    padding: 10px 12px;
+  }
+
+  .toolbar__title {
+    flex-basis: 100%;
+    font-size: 16px;
+  }
+
+  .toolbar__button {
+    min-width: 64px;
+    padding: 6px 10px;
+  }
+
+  .toolbar__end {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: 0;
+  }
+
+  .scenario-menu {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+
+  .scenario-menu__button {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .scenario-menu__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The menu opens under its button, which now sits on the left. */
+  .scenario-menu__panel {
+    right: auto;
+    left: 0;
+    width: min(300px, calc(100vw - 24px));
+  }
+
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+  }
+
+  .canvas {
+    order: -1;
+    height: 70svh;
+    min-height: 380px;
+  }
+
+  .palette,
+  .side-panel {
+    overflow: visible;
+    border: 0;
+    border-top: var(--bw) solid var(--border);
+  }
+
+  /* Dragging from the palette needs a mouse; on a phone the items are tapped, two to a row. */
+  .palette {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .palette > .panel__title,
+  .palette > .panel__hint,
+  .palette__footer {
+    grid-column: 1 / -1;
+  }
+
+  .metrics__header {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .metrics__hint {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .metrics__charts {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px 12px;
+  }
+
+  .first-visit {
+    top: 8px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+    padding: 10px 12px;
+  }
+
+  .model-marker {
+    right: 8px;
+    bottom: 8px;
+    left: 52px;
+    font-size: 11px;
+  }
+}
+
+/* Fingers need bigger targets than a mouse pointer for drawing Connections. */
+@media (pointer: coarse) {
+  .component .react-flow__handle {
+    width: 18px;
+    height: 18px;
+  }
+}
